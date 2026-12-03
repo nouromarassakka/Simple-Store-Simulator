@@ -5,5 +5,5 @@ open System.Windows.Forms
 [<EntryPoint>]
 let main _ =
     Application.EnableVisualStyles()
-    Application.Run(ProductForm.createProductForm ())
+    Application.Run(MainForm.createMainForm ())
     0
