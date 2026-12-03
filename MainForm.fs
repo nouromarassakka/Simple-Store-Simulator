@@ -6,6 +6,12 @@ open System.Windows.Forms
 open Product
 open CartOperations
 
+//   * Add / Remove products by name (uses CartOperations + CartRemoval)
+//   * Buttons that open the Catalog, Cart and Checkout forms
+//   * Live cart summary at the bottom (updates through cartChanged)
+// CartRemoval is NOT opened on purpose: it defines clearCart and
+// countInCart too, which would hide the CartOperations versions.
+
 let private rgb r g b = Color.FromArgb(r, g, b)
 
 let private headerColor = rgb 62 39 35
