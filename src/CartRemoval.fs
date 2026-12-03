@@ -11,7 +11,7 @@ type RemovalResult =
     // the user gave an empty message
     | InvalidName
     // the cart has no items at all
-    EmptyCart
+    | EmptyCart
 
 
 // HELPER FUNCTIONS
