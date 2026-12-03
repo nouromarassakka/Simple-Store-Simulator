@@ -12,6 +12,8 @@
     <Compile Include="src/CartOperations.fs" /> 
     <Compile Include="src/ProductForm.fs" />
     <Compile Include="src/CartForm.fs" />
+    <Compile Include="src/Checkout.fs" />
+    <Compile Include="src/CheckoutForm.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
