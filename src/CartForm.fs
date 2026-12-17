@@ -5,7 +5,6 @@ open System.Drawing
 open System.Windows.Forms
 open Product
 open CartOperations
-
 let private rgb r g b = Color.FromArgb(r, g, b)
 
 let private headerColor = rgb 62 39 35
@@ -171,7 +170,20 @@ let createCartForm () : Form =
             ForeColor = textMuted,
             Font = new Font("Segoe UI", 10.0f)
         )
-
+    let clearCartButton =
+        new Button(
+            Text = "Clear Cart",
+            Dock = DockStyle.Right,
+            Width = 120,
+            FlatStyle = FlatStyle.Flat,
+            BackColor = accentColor,
+            ForeColor = Color.White,
+            Font = new Font("Segoe UI Semibold", 10.0f),
+            Cursor = Cursors.Hand
+        )
+    clearCartButton.FlatAppearance.BorderSize <- 0
+    clearCartButton.FlatAppearance.MouseOverBackColor <- accentHover
+    clearCartButton.Click.Add(fun _ -> CartOperations.clearCart())
     let closeButton =
         new Button(
             Text = "Close",
@@ -188,6 +200,8 @@ let createCartForm () : Form =
     closeButton.Click.Add(fun _ -> form.Close())
 
     footer.Controls.Add(statusLabel)
+    footer.Controls.Add(clearCartButton)
+    footer.Controls.Add(new Panel(Dock = DockStyle.Right, Width = 10)) 
     footer.Controls.Add(closeButton)
 
     let refresh () =
