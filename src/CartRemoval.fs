@@ -56,5 +56,3 @@ let removeAllOf (name: string) (cart: string list): RemovalResult =
         Removed(cart |> List.filter(fun item-> not(sameName item name)))
 
 
-let clearCart () : string list = []
-
